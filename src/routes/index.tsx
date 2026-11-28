@@ -419,7 +419,7 @@ function Index() {
               </div>
             )}
             <p className="absolute inset-x-0 top-20 text-center text-sm italic text-ink/80">{VENUE}</p>
-            <div className="-translate-y-8">
+            <div className="teaser-content -translate-y-8">
               {!countdownRevealed && (
                 <h2 className="mt-4 font-script text-5xl leading-tight text-foil">Some dates are meant to be discovered...</h2>
               )}
