@@ -366,39 +366,36 @@ function Index() {
       )}
       <main className="mx-auto max-w-md bg-cream text-center shadow-2xl">
         {/* Opening */}
-        <section className="page-frame-triple relative flex min-h-[133vh] flex-col items-center overflow-hidden px-5 pb-12 pt-0">
-          <img src={clouds} alt="" className="absolute inset-0 h-full w-full animate-zoom-out object-cover" />
-          <img src={hero} alt="Palace" className="absolute inset-0 h-full w-full animate-zoom-out object-cover opacity-100" />
-          <div className="absolute inset-0 bg-linear-to-b from-cream/25 via-cream/5 to-cream/20" />
-          <div className={`opening-copy relative flex w-full flex-col items-center font-semibold ${opened ? "animate-rise" : "opacity-0"}`}>
-            <div aria-hidden className="pointer-events-none absolute -inset-x-8 -inset-y-4 scrim-cream" />
-            <img src={monogram} alt="Ashutosh & Monika monogram" className="mt-4 h-16 w-16 animate-rise" />
-            <p className="mt-3 text-sm normal-case tracking-[0.1em] text-ink">With The Blessings Of</p>
-            <p className="text-sm italic leading-tight text-ink">Late Smt. Singari Devi</p>
-            <p className="text-sm leading-tight text-gold">&</p>
-            <p className="text-sm italic leading-tight text-ink">Late Shri Ganesha Ram</p>
-            <p className="my-2 text-base leading-none text-gold">◆</p>
-            <p className="text-base normal-case tracking-[0.08em] leading-tight text-ink">We Invite You To Celebrate</p>
-            <p className="mt-1 text-base normal-case tracking-[0.1em]">The Wedding Of</p>
-            <p className="text-sm italic leading-tight text-ink">Their Grand Son</p>
-            <h1 className="mt-4">
-              <span className="block font-script text-6xl font-normal leading-none text-foil ink-shadow">Ashutosh</span>
-              <span className="mt-1 block text-sm font-semibold italic leading-tight text-ink">Son Of Mrs. Raj Devi & Mr. Dev Karan Singh</span>
-              <span className="my-1 block font-script text-4xl leading-none text-rose ink-shadow">&</span>
-              <span className="block font-script text-6xl font-normal leading-none text-foil ink-shadow">Monika</span>
-              <span className="mt-1 block text-sm font-semibold italic leading-tight text-ink">
-                Daughter Of Mrs. Saroj Devi & Mr. Omprakash Ji Kansujia
-              </span>
-            </h1>
-            <p className="mt-4 text-xl font-semibold leading-tight">On 11 December 2026</p>
-            <p className="mt-1 text-base normal-case tracking-[0.1em]">Jhunjhunu, Rajasthan</p>
-            <div className="mt-3 rounded-xl border border-gold/70 bg-white px-5 py-2 shadow-md">
-              <p className="text-sm font-semibold tracking-wide text-ink">{VENUE}</p>
+        <section className="page-frame-triple relative min-h-[200svh] overflow-hidden">
+          <img src={hero} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full animate-zoom-out object-cover" />
+          <div className="absolute inset-x-0 top-0 h-[100svh] bg-linear-to-b from-cream/25 via-cream/5 to-transparent" />
+          <div className="relative flex min-h-[100svh] flex-col items-center overflow-hidden px-5 pb-3 pt-0">
+            <div className={`opening-copy relative flex w-full flex-1 flex-col items-center justify-between font-semibold ${opened ? "animate-rise" : "opacity-0"}`}>
+              <div aria-hidden className="pointer-events-none absolute -inset-x-8 -inset-y-4 scrim-cream" />
+              <img src={monogram} alt="Ashutosh & Monika monogram" className="mt-4 h-16 w-16 animate-rise" />
+              <p className="mt-3 text-sm normal-case tracking-[0.1em] text-ink">With The Blessings Of</p>
+              <p className="text-sm italic leading-tight text-ink">Late Smt. Singari Devi</p>
+              <p className="text-sm leading-tight text-gold">&</p>
+              <p className="text-sm italic leading-tight text-ink">Late Shri Ganesha Ram</p>
+              <p className="my-2 text-base leading-none text-gold">◆</p>
+              <p className="text-base normal-case tracking-[0.08em] leading-tight text-ink">We Invite You To Celebrate</p>
+              <p className="mt-1 text-base normal-case tracking-[0.1em]">The Wedding Of</p>
+              <p className="text-sm italic leading-tight text-ink">Their Grand Son</p>
+              <h1 className="mt-4">
+                <span className="block font-script text-6xl font-normal leading-none text-foil ink-shadow">Ashutosh</span>
+                <span className="mt-1 block text-sm font-semibold italic leading-tight text-ink">Son Of Mrs. Raj Devi & Mr. Dev Karan Singh</span>
+                <span className="my-1 block font-script text-4xl leading-none text-rose ink-shadow">&</span>
+                <span className="block font-script text-6xl font-normal leading-none text-foil ink-shadow">Monika</span>
+                <span className="mt-1 block text-sm font-semibold italic leading-tight text-ink">
+                  Daughter Of Mrs. Saroj Devi & Mr. Omprakash Ji Kansujia
+                </span>
+              </h1>
+              <p className="mt-4 text-xl font-semibold leading-tight">On 11 December 2026</p>
+              <p className="mt-1 text-base normal-case tracking-[0.1em]">Jhunjhunu, Rajasthan</p>
+              <div className="mt-3 rounded-xl border border-gold/70 bg-white px-5 py-2 shadow-md">
+                <p className="text-sm font-semibold tracking-wide text-ink">{VENUE}</p>
+              </div>
             </div>
-          </div>
-          <div className="opening-scroll-hint absolute bottom-[34vh] flex flex-col items-center text-xs font-semibold normal-case tracking-[0.15em] leading-tight text-ink/90">
-            Scroll Down
-            <span className="animate-scroll-hint text-sm">↓</span>
           </div>
         </section>
 
