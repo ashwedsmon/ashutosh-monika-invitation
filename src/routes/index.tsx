@@ -396,6 +396,10 @@ function Index() {
                 <p className="text-sm font-semibold tracking-wide text-ink">{VENUE}</p>
               </div>
             </div>
+            <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/75 drop-shadow-sm">
+              Scroll Down
+              <span aria-hidden="true" className="animate-scroll-hint mt-0.5 text-2xl leading-none text-gold">↓</span>
+            </div>
           </div>
         </section>
 
