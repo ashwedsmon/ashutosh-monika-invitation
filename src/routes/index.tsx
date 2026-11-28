@@ -370,7 +370,7 @@ function Index() {
           <img src={clouds} alt="" className="absolute inset-0 h-full w-full animate-zoom-out object-cover" />
           <img src={hero} alt="Palace" className="absolute inset-0 h-full w-full animate-zoom-out object-cover opacity-100" />
           <div className="absolute inset-0 bg-linear-to-b from-cream/25 via-cream/5 to-cream/20" />
-          <div className={`relative flex w-full flex-col items-center font-semibold ${opened ? "animate-rise" : "opacity-0"}`}>
+          <div className={`opening-copy relative flex w-full flex-col items-center font-semibold ${opened ? "animate-rise" : "opacity-0"}`}>
             <div aria-hidden className="pointer-events-none absolute -inset-x-8 -inset-y-4 scrim-cream" />
             <img src={monogram} alt="Ashutosh & Monika monogram" className="mt-4 h-16 w-16 animate-rise" />
             <p className="mt-3 text-sm normal-case tracking-[0.1em] text-ink">With The Blessings Of</p>
@@ -396,7 +396,7 @@ function Index() {
               <p className="text-sm font-semibold tracking-wide text-ink">{VENUE}</p>
             </div>
           </div>
-          <div className="absolute bottom-[34vh] flex flex-col items-center text-xs font-semibold normal-case tracking-[0.15em] leading-tight text-ink/90">
+          <div className="opening-scroll-hint absolute bottom-[34vh] flex flex-col items-center text-xs font-semibold normal-case tracking-[0.15em] leading-tight text-ink/90">
             Scroll Down
             <span className="animate-scroll-hint text-sm">↓</span>
           </div>
@@ -460,15 +460,15 @@ function Index() {
           <section key={e.title} className="page-frame-double relative flex min-h-screen items-start overflow-hidden">
             <img src={e.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/25 to-transparent" />
-            <Reveal replayOnScroll className={`event-copy-reveal relative w-full px-8 ${["Sangeet", "Haldi", "Wedding Ceremony"].includes(e.title) ? "pt-32" : "pt-56"} ${e.darkTextArea ? "text-cream ink-shadow" : "text-ink"}`}>
-              <h2 className={`event-copy-title font-script text-5xl ${e.darkTextArea ? "text-cream" : "text-foil"}`}>{e.title}</h2>
-              <p className="event-copy-tag mt-1 italic">({e.tag})</p>
-              <div className="event-copy-divider mx-auto my-4 h-px w-24 bg-gold" />
-              <p className="event-copy-date text-lg font-semibold">{e.day}</p>
+            <Reveal replayOnScroll className={`event-copy-reveal relative w-full px-6 ${e.title === "Engagement" ? "pt-40" : e.title === "Bhaat & Lagan" ? "pt-28" : e.title === "Wedding Ceremony" ? "pt-16" : e.title === "Haldi" ? "pt-20" : "pt-24"} ${e.darkTextArea ? "text-cream ink-shadow" : "text-ink"}`}>
+              <h2 className={`event-copy-title font-script text-4xl leading-tight ${e.darkTextArea ? "text-cream" : "text-foil"}`}>{e.title}</h2>
+              <p className="event-copy-tag mt-1 text-sm italic leading-tight">({e.tag})</p>
+              <div className="event-copy-divider mx-auto my-2 h-px w-20 bg-gold" />
+              <p className="event-copy-date text-base font-semibold leading-tight">{e.day}</p>
               {e.times.map((t) => (
-                <p key={t} className="event-copy-time text-lg">{t}</p>
+                <p key={t} className="event-copy-time text-base leading-tight">{t}</p>
               ))}
-              <p className="event-copy-venue mt-3 text-sm uppercase tracking-[0.2em]">{VENUE}</p>
+              <p className="event-copy-venue mt-2 text-[11px] uppercase leading-tight tracking-[0.12em]">{VENUE}</p>
             </Reveal>
           </section>
         ))}

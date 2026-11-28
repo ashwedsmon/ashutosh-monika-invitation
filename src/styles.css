@@ -223,6 +223,50 @@ body {
 }
 
 @media (max-height: 700px) {
+  .opening-copy {
+    scale: 0.9;
+    transform-origin: top center;
+  }
+
+  .opening-copy > img {
+    width: 3rem;
+    height: 3rem;
+    margin-top: 0.5rem;
+  }
+
+  .opening-copy > p {
+    margin-block: 0.05rem;
+    line-height: 1.05;
+  }
+
+  .opening-copy > p:nth-of-type(5) {
+    margin-block: 0.25rem;
+  }
+
+  .opening-copy h1 {
+    margin-top: 0.5rem;
+  }
+
+  .opening-copy h1 > span:first-child,
+  .opening-copy h1 > span:nth-of-type(4) {
+    font-size: 3rem;
+  }
+
+  .opening-copy h1 > span:nth-of-type(2),
+  .opening-copy h1 > span:nth-of-type(5) {
+    font-size: 0.75rem;
+  }
+
+  .opening-copy h1 > span:nth-of-type(3) {
+    font-size: 2rem;
+    margin-block: 0;
+  }
+
+  .opening-copy > div:last-child {
+    margin-top: 0.5rem;
+    padding: 0.35rem 0.75rem;
+  }
+
   .teaser-content {
     transform: translateY(2rem);
   }
