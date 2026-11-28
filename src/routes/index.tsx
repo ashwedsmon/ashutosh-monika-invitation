@@ -460,7 +460,7 @@ function Index() {
           <section key={e.title} className="page-frame-double relative flex min-h-screen items-start overflow-hidden">
             <img src={e.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/25 to-transparent" />
-            <Reveal replayOnScroll className={`event-copy-reveal relative w-full px-6 ${e.title === "Engagement" ? "pt-40" : e.title === "Bhaat & Lagan" ? "pt-28" : e.title === "Wedding Ceremony" ? "pt-16" : e.title === "Haldi" ? "pt-20" : "pt-24"} ${e.darkTextArea ? "text-cream ink-shadow" : "text-ink"}`}>
+            <Reveal replayOnScroll className={`event-copy-reveal relative w-full px-6 ${e.title === "Engagement" ? "pt-40" : e.title === "Bhaat & Lagan" ? "pt-28" : e.title === "Wedding Ceremony" ? "pt-20" : e.title === "Haldi" ? "pt-20" : "pt-24"} ${e.darkTextArea ? "text-cream ink-shadow" : "text-ink"}`}>
               <h2 className={`event-copy-title font-script text-4xl leading-tight ${e.darkTextArea ? "text-cream" : "text-foil"}`}>{e.title}</h2>
               <p className="event-copy-tag mt-1 text-sm italic leading-tight">({e.tag})</p>
               <div className="event-copy-divider mx-auto my-2 h-px w-20 bg-gold" />
