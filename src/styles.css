@@ -296,6 +296,101 @@ body {
 @utility flower-drop { animation: flower-drop 3.8s ease-in 2 forwards; }
 @utility animate-pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
 
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  html,
+  body {
+    width: 100%;
+    margin: 0 !important;
+    background: var(--cream) !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .fixed,
+  audio {
+    display: none !important;
+  }
+
+  main.mx-auto.max-w-md {
+    width: 148mm;
+    max-width: 148mm;
+    margin: 0 auto;
+    box-shadow: none !important;
+  }
+
+  .page-frame-triple,
+  .page-frame-double {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .page-frame-triple {
+    height: 210mm;
+    min-height: 210mm !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .page-frame-triple > .relative.flex {
+    min-height: 210mm !important;
+  }
+
+  .page-frame-double {
+    min-height: 210mm !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .page-frame-double > .reveal {
+    min-height: 210mm !important;
+  }
+
+  .reveal,
+  .reveal * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .event-copy-reveal,
+  .event-copy-reveal * {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .animate-rise,
+  .animate-zoom-out,
+  .animate-scroll-hint {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .opacity-0 {
+    opacity: 1 !important;
+  }
+
+  .page-frame-double:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 .event-copy-reveal.is-visible .event-copy-title { animation: event-text-rise 900ms ease-out both; }
@@ -304,11 +399,36 @@ body {
 .event-copy-reveal.is-visible .event-copy-date { animation: event-text-rise 900ms 420ms ease-out both; }
 .event-copy-reveal.is-visible .event-copy-time { animation: event-text-rise 900ms 560ms ease-out both; }
 .event-copy-reveal.is-visible .event-copy-venue { animation: event-text-rise 900ms 700ms ease-out both; }
+.sangeet-event-bg { animation: sangeet-stage-glow 8s ease-in-out infinite alternate; }
+.sangeet-note {
+  position: absolute;
+  z-index: 1;
+  color: var(--gold);
+  font-size: 1.35rem;
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 0 12px color-mix(in oklab, var(--gold) 65%, transparent);
+  animation: sangeet-note-drift 5.8s ease-in-out infinite;
+}
+.sangeet-note-late { animation-delay: 1.8s; }
+.sangeet-note-slow { animation-delay: 3.2s; }
+@keyframes sangeet-stage-glow {
+  from { filter: brightness(.96) saturate(1.06); }
+  to { filter: brightness(1.09) saturate(1.18); }
+}
+@keyframes sangeet-note-drift {
+  0%,100% { opacity: 0; transform: translateY(10px) rotate(-8deg); }
+  25%,75% { opacity: .56; }
+  50% { opacity: .8; transform: translateY(-16px) rotate(8deg); }
+}
 @media (prefers-reduced-motion: reduce) {
   .event-copy-reveal.is-visible .event-copy-title,
   .event-copy-reveal.is-visible .event-copy-tag,
   .event-copy-reveal.is-visible .event-copy-divider,
   .event-copy-reveal.is-visible .event-copy-date,
   .event-copy-reveal.is-visible .event-copy-time,
-  .event-copy-reveal.is-visible .event-copy-venue { animation: none; }
+  .event-copy-reveal.is-visible .event-copy-venue,
+  .sangeet-event-bg,
+  .sangeet-note { animation: none; }
+  .sangeet-note { opacity: .5; }
 }

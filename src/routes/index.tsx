@@ -8,6 +8,7 @@ import sky from "@/assets/sky.jpg";
 import monogram from "@/assets/monogram.png";
 import lagan from "@/assets/lagan3.jpg";
 import cocktail from "@/assets/cocktail3.jpg";
+import reception from "@/assets/reception-couple.jpg";
 import sangeet from "@/assets/sangeet.jpg";
 import haldi from "@/assets/haldi3.jpg";
 import wedding from "@/assets/wedding4.jpg";
@@ -55,6 +56,7 @@ const EVENTS = [
   { img: sangeet, title: "Sangeet", tag: "Music, dance and celebration", day: "Thursday · 10th December 2026", times: ["6:15 PM Onwards"], darkTextArea: true },
   { img: haldi, title: "Haldi", tag: "Turmeric, laughter and love", day: "Friday · 11th December 2026", times: ["10:15 AM Onwards"], darkTextArea: false },
   { img: wedding, title: "Wedding Ceremony", tag: "Two souls, one journey", day: "Friday · 11th December 2026", times: ["Nikasi: 2:15 PM", "Baraat: 6:15 PM", "Pheras: At Night"], darkTextArea: false },
+  { img: reception, title: "Reception", tag: "A celebration of love and togetherness", day: "Sunday \u00b7 13th December 2026", times: ["6:15 PM Onwards"], venue: "Sumer Paradise, Mansarovar, Jaipur", darkTextArea: true },
 ];
 
 const LOOKS = [
@@ -382,10 +384,10 @@ function Index() {
               <p className="mt-1 text-base normal-case tracking-[0.1em]">The Wedding Of</p>
               <p className="text-sm italic leading-tight text-ink">Their Grand Son</p>
               <h1 className="mt-4">
-                <span className="block font-script text-6xl font-normal leading-none text-foil ink-shadow">Ashutosh</span>
+                <span className="block font-script text-6xl font-normal leading-none text-gold ink-shadow">Ashutosh</span>
                 <span className="mt-1 block text-sm font-semibold italic leading-tight text-ink">Son Of Mrs. Raj Devi & Mr. Dev Karan Singh</span>
-                <span className="my-1 block font-script text-4xl leading-none text-rose ink-shadow">&</span>
-                <span className="block font-script text-6xl font-normal leading-none text-foil ink-shadow">Monika</span>
+                <span className="my-1 block font-script text-4xl leading-none text-gold ink-shadow">&</span>
+                <span className="block font-script text-6xl font-normal leading-none text-gold ink-shadow">Monika</span>
                 <span className="mt-1 block text-sm font-semibold italic leading-tight text-ink">
                   Daughter Of Mrs. Saroj Devi & Mr. Omprakash Ji Kansujia
                 </span>
@@ -458,9 +460,16 @@ function Index() {
 
         {/* Events */}
         {EVENTS.map((e) => (
-          <section key={e.title} className="page-frame-double relative flex min-h-screen items-start overflow-hidden">
-            <img src={e.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/25 to-transparent" />
+          <section key={e.title} className={`page-frame-double relative flex min-h-screen items-start overflow-hidden ${e.title === "Sangeet" ? "sangeet-event" : ""}`}>
+            <img src={e.img} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${e.title === "Sangeet" ? "sangeet-event-bg" : ""}`} />
+            <div className={`absolute inset-0 ${e.title === "Reception" ? "bg-ink/10" : "bg-linear-to-t from-ink/80 via-ink/25 to-transparent"}`} />
+            {e.title === "Sangeet" && (
+              <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                <span className="sangeet-note left-[12%] top-[53%]">♪</span>
+                <span className="sangeet-note sangeet-note-late left-[82%] top-[66%]">♫</span>
+                <span className="sangeet-note sangeet-note-slow left-[24%] top-[76%]">♪</span>
+              </div>
+            )}
             <Reveal replayOnScroll className={`event-copy-reveal relative w-full px-6 ${e.title === "Engagement" ? "pt-40" : e.title === "Bhaat & Lagan" ? "pt-28" : e.title === "Wedding Ceremony" ? "pt-20" : e.title === "Haldi" ? "pt-20" : "pt-24"} ${e.darkTextArea ? "text-cream ink-shadow" : "text-ink"}`}>
               <h2 className={`event-copy-title font-script text-4xl leading-tight ${e.darkTextArea ? "text-cream" : "text-foil"}`}>{e.title}</h2>
               <p className="event-copy-tag mt-1 text-sm italic leading-tight">({e.tag})</p>
@@ -469,7 +478,7 @@ function Index() {
               {e.times.map((t) => (
                 <p key={t} className="event-copy-time text-base leading-tight">{t}</p>
               ))}
-              <p className="event-copy-venue mt-2 text-[11px] uppercase leading-tight tracking-[0.12em]">{VENUE}</p>
+              <p className="event-copy-venue mt-2 text-[11px] uppercase leading-tight tracking-[0.12em]">{e.venue ?? VENUE}</p>
             </Reveal>
           </section>
         ))}
