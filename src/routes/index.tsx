@@ -3,18 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import curtain from "@/assets/curtain.jpg";
 import clouds from "@/assets/clouds.jpg";
-import hero from "@/assets/hero2.jpg";
 import sky from "@/assets/sky.jpg";
+import hero from "@/assets/hero2.jpg";
 import monogram from "@/assets/monogram.png";
 import lagan from "@/assets/lagan3.jpg";
 import cocktail from "@/assets/cocktail3.jpg";
-import reception from "@/assets/reception-couple.jpg";
 import sangeet from "@/assets/sangeet.jpg";
 import haldi from "@/assets/haldi3.jpg";
 import wedding from "@/assets/wedding4.jpg";
-import look5 from "@/assets/look5.png";
-import look3 from "@/assets/look3.png";
-import look2 from "@/assets/look2.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -56,14 +52,9 @@ const EVENTS = [
   { img: sangeet, title: "Sangeet", tag: "Music, dance and celebration", day: "Thursday · 10th December 2026", times: ["6:15 PM Onwards"], darkTextArea: true },
   { img: haldi, title: "Haldi", tag: "Turmeric, laughter and love", day: "Friday · 11th December 2026", times: ["10:15 AM Onwards"], darkTextArea: false },
   { img: wedding, title: "Wedding Ceremony", tag: "Two souls, one journey", day: "Friday · 11th December 2026", times: ["Nikasi: 2:15 PM", "Baraat: 6:15 PM", "Pheras: At Night"], darkTextArea: false },
-  { img: reception, title: "Reception", tag: "A celebration of love and togetherness", day: "Sunday \u00b7 13th December 2026", times: ["6:15 PM Onwards"], venue: "Sumer Paradise, Mansarovar, Jaipur", darkTextArea: true },
+  { img: cocktail, title: "Reception", tag: "A celebration of love and togetherness", day: "Sunday \u00b7 13th December 2026", times: ["6:15 PM Onwards"], venue: "Sumer Paradise, Mansarovar, Jaipur", darkTextArea: true },
 ];
 
-const LOOKS = [
-  { img: look5, date: "10", label: "Engagement & Sangeet" },
-  { img: look3, date: "11", label: "Haldi" },
-  { img: look2, date: "11", label: "Wedding" },
-];
 
 function Diamond() {
   return <p className="my-4 text-gold">◆</p>;
@@ -470,7 +461,7 @@ function Index() {
                 <span className="sangeet-note sangeet-note-slow left-[24%] top-[76%]">♪</span>
               </div>
             )}
-            <Reveal replayOnScroll className={`event-copy-reveal relative w-full px-6 ${e.title === "Engagement" ? "pt-40" : e.title === "Bhaat & Lagan" ? "pt-28" : e.title === "Wedding Ceremony" ? "pt-20" : e.title === "Haldi" ? "pt-20" : "pt-24"} ${e.darkTextArea ? "text-cream ink-shadow" : "text-ink"}`}>
+            <Reveal replayOnScroll className={`event-copy-reveal relative w-full px-6 ${e.title === "Engagement" ? "pt-40" : e.title === "Bhaat & Lagan" ? "pt-36" : e.title === "Wedding Ceremony" ? "pt-20" : e.title === "Haldi" ? "pt-20" : "pt-24"} ${e.darkTextArea ? "text-cream ink-shadow" : "text-ink"}`}>
               <h2 className={`event-copy-title font-script text-4xl leading-tight ${e.darkTextArea ? "text-cream" : "text-foil"}`}>{e.title}</h2>
               <p className="event-copy-tag mt-1 text-sm italic leading-tight">({e.tag})</p>
               <div className="event-copy-divider mx-auto my-2 h-px w-20 bg-gold" />
@@ -482,32 +473,6 @@ function Index() {
             </Reveal>
           </section>
         ))}
-
-        {/* Wardrobe */}
-        <BgSection img={sky} overlay="bg-cream/45">
-          <div className="px-6 py-20">
-            <Reveal>
-              <h2 className="font-script text-5xl text-foil">Wardrobe Planner</h2>
-              <h3 className="mt-2 text-sm uppercase tracking-[0.3em]">Let's plan the looks</h3>
-            </Reveal>
-            <div className="mt-10 space-y-10">
-              {LOOKS.map((l) => (
-                <Reveal key={l.label} className="relative">
-                  <div className="absolute left-2 top-2 z-10 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-gold text-cream shadow-lg">
-                    <span className="text-xl font-bold leading-none">{l.date}</span>
-                    <span className="text-[10px] tracking-widest">DEC</span>
-                  </div>
-                  <img src={l.img} alt={`${l.label} outfit`} loading="lazy" className="mx-auto w-4/5" />
-                  <p className="mt-2 font-script text-3xl text-rose">{l.label}</p>
-                </Reveal>
-              ))}
-            </div>
-            <p className="mt-10 text-sm italic text-ink/80">
-              Outfit ideas are only a guide. Come dressed in what feels best to you and enjoy every moment with us!
-            </p>
-          </div>
-        </BgSection>
-
         {/* Compliments & RSVP */}
         <BgSection img={clouds} overlay="bg-cream/25">
           <Reveal className="flex flex-col items-center px-8 py-20">
@@ -532,27 +497,58 @@ function Index() {
         <section className="page-frame-double px-8 py-16">
           <Reveal>
             <h2 className="font-script text-5xl text-foil">Find Us Here</h2>
-            <p className="mt-2 text-sm uppercase tracking-[0.2em]">Sariska Marriage Garden · Jhunjhunu</p>
-            <p className="mt-2 italic text-ink/80">Behind Khemi Sati Temple, Samaspur Road, Jhunjhunu, Rajasthan</p>
-            <div className="mt-6 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gold/60 shadow-md">
-              <iframe
-                title="Map to Sariska Marriage Garden, Jhunjhunu"
-                src="https://maps.google.com/maps?q=Sariska%20Marriage%20Garden%20Jhunjhunu&output=embed"
-                className="h-full w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
-            <a
-              href="https://maps.google.com/?q=Sariska%20Marriage%20Garden%20Jhunjhunu"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-block rounded-full border border-gold px-6 py-2 uppercase tracking-[0.2em] text-sm text-ink transition hover:bg-gold hover:text-cream"
-            >
-              Get Directions
-            </a>
+            <p className="mt-2 text-sm uppercase tracking-[0.2em]">Venue &amp; directions</p>
           </Reveal>
+          <div className="mt-8 space-y-10">
+            <Reveal>
+              <div className="mx-auto mb-4 h-px w-16 bg-gold/70" />
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-rose">10th &amp; 11th December 2026 · Wedding</p>
+              <h3 className="mt-2 font-script text-3xl text-foil">Sariska Marriage Garden</h3>
+              <p className="mt-1 text-sm text-ink/80">Behind Khemi Sati Temple, Samaspur Road, Jhunjhunu, Rajasthan</p>
+              <div className="mt-5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gold/60 shadow-md">
+                <iframe
+                  title="Map to Sariska Marriage Garden, Jhunjhunu"
+                  src="https://maps.google.com/maps?q=Sariska%20Marriage%20Garden%20Jhunjhunu&output=embed"
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+              <a
+                href="https://maps.google.com/?q=Sariska%20Marriage%20Garden%20Jhunjhunu"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-block rounded-full border border-gold px-6 py-2 text-sm uppercase tracking-[0.2em] text-ink transition hover:bg-gold hover:text-cream"
+              >
+                Get Directions
+              </a>
+            </Reveal>
+            <Reveal>
+              <div className="mx-auto mb-4 h-px w-16 bg-gold/70" />
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-rose">13th December 2026 · Reception</p>
+              <h3 className="mt-2 font-script text-3xl text-foil">Sumer Paradise</h3>
+              <p className="mt-1 text-sm text-ink/80">Mansarovar, Jaipur</p>
+              <div className="mt-5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gold/60 shadow-md">
+                <iframe
+                  title="Map to Sumer Paradise, Mansarovar, Jaipur"
+                  src="https://maps.google.com/maps?q=Sumer%20Paradise%20Mansarovar%20Jaipur&output=embed"
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+              <a
+                href="https://maps.app.goo.gl/4K9YNeskDf2t3hxP9"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-block rounded-full border border-gold px-6 py-2 text-sm uppercase tracking-[0.2em] text-ink transition hover:bg-gold hover:text-cream"
+              >
+                Get Directions
+              </a>
+            </Reveal>
+          </div>
         </section>
       </main>
     </div>
